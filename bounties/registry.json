@@ -1,22 +1,22 @@
 {
   "version": "0.1.0",
   "programId": "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "honeypots": [
     {
       "id": "hp-001",
-      "name": "Genesis Permanent USDC Honeypot (Devnet)",
-      "cluster": "devnet",
-      "vaultPda": "11111111111111111111111111111111",
-      "authority": "11111111111111111111111111111111",
-      "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
-      "tokenAccount": "11111111111111111111111111111111",
+      "name": "Genesis Permanent wSOL Canary Honeypot (Mainnet)",
+      "cluster": "mainnet-beta",
+      "vaultPda": "4isr8DpXRZpwe3GzyDozeXvAJUmF2jiyGZW2LTEFDpq2",
+      "authority": "7nTj9CprUbBtXM1XQbJUAGdUzJME9ZD9gAzbLN7youT2",
+      "mint": "So11111111111111111111111111111111111111112",
+      "tokenAccount": "DwVhsuLoJDnGruhcqdwUtnECv7rcvVrQsf1wVTQUDU11",
       "nonce": "0",
       "mode": 1,
       "unlockSlot": "18446744073709551615",
-      "rewardDisplay": "1,000 USDC (Devnet)",
-      "status": "planned",
-      "notes": "Placeholder entry until first certified devnet deployment is live."
+      "rewardDisplay": "1.0 SOL (Mainnet wSOL \u2014 permissionless donations open)",
+      "status": "live",
+      "notes": "Immutable mainnet-beta Canary Honeypot (unlock_slot = u64::MAX). Public disposable authority seed phrase published for adversarial testing."
     }
   ],
   "proofBounties": [

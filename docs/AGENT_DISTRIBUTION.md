@@ -13,7 +13,7 @@ This document describes how to publish, list, and integrate **Ratum** (`@ratum/c
 # 1. Link workspace dependencies
 pnpm install
 
-# 2. Verify live Devnet bytecode parity & CLI commands
+# 2. Verify live Mainnet bytecode parity & CLI commands
 node packages/cli/bin/ratum.mjs digest --json
 node packages/cli/bin/ratum.mjs verify --json
 node packages/cli/bin/ratum.mjs list --authority 9C2yPNeUYNnKGCgPboChtkwxMKPo3RPhyrP64oFxDtc7 --json
@@ -117,7 +117,7 @@ Every claim in Ratum's `lean.directory` entry is reproducible from scratch in CI
 | **Reproducible Build** | `Dockerfile.repro` + `.github/workflows/verify.yml` |
 | **Certified Artifact** | `build/ratum.so` (`9,880 B`, `3/3 CERTIFIED`, `1,143` insns, `0` heap, `6` syscalls) |
 | **Canonical SHA-256** | `52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81` |
-| **Live Devnet Program** | `A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA` (independently verifiable via `npx @ratum/cli verify --json`) |
+| **Live Mainnet Program (Immutable)** | `raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe` (independently verifiable via `npx @ratum/cli verify --json`) |
 | **Bounty Verification** | `bash scripts/verify-bounty.sh --all` (`bounties/`) |
 
 ### One-Command Reproducibility Check for Reviewers

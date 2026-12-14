@@ -90,7 +90,7 @@ Executes authority-signed `Ratum::Withdraw`. If `--dest` is omitted, automatical
 import { Connection, PublicKey } from "@solana/web3.js";
 import { fetchVaultsByAuthority, buildCreateVaultInstructions } from "@ratum/sdk";
 
-const connection = new Connection("https://api.devnet.solana.com", "confirmed");
-const programId = new PublicKey("A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA");
+const connection = new Connection("https://api.mainnet-beta.solana.com", "confirmed");
+const programId = new PublicKey("raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe");
 const vaults = await fetchVaultsByAuthority(connection, authorityPubkey, programId);
 ```
