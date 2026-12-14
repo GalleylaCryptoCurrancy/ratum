@@ -4,7 +4,8 @@ defaultTargets = ["Ratum"]
 
 [[require]]
 name = "lean-svm"
-path = "vendor/lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm"
+rev = "2d2d36277b67a4034da9e7b2458cb406206fc1a9"
 
 [[lean_lib]]
 name = "Ratum"
