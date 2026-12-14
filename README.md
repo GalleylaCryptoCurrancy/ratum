@@ -56,3 +56,85 @@ Strictly **6 Solana syscalls** across the entire 9,880-byte binary (`0` writable
 - `sol_get_rent_sysvar` (`1` call site)
 - `sol_invoke_signed_c` (`1` call site)
 - `sol_log_` (`10` call sites)
+
+---
+
+## Developer & Agent Quickstart
+
+Ratum is permissionless and immutable on Solana Mainnet-Beta (`raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`). Anyone — humans, protocols, or autonomous AI agents — can integrate directly via the CLI, TypeScript SDK, or canonical on-chain IDL.
+
+### 1. CLI (`@ratum/cli`)
+
+Single dependency (`@solana/web3.js`), pure-RPC verification (no `solana` CLI required), and deterministic `--json` output on every command:
+
+```bash
+# 1. Ingest full protocol spec, discriminators, errors, and proofs
+node packages/cli/bin/ratum.mjs digest --json
+
+# 2. Cryptographically verify live on-chain bytecode SHA-256 & immutability
+node packages/cli/bin/ratum.mjs verify --json
+
+# 3. Discover all vaults owned by an authority with live SPL balances
+node packages/cli/bin/ratum.mjs list --authority <PUBKEY> --json
+
+# 4. Atomically create a vault in 1 tx (0 = standard, >0 = timed, max = permanent honeypot)
+node packages/cli/bin/ratum.mjs init --mint <MINT> [--unlock-slot <U64>] --json
+
+# 5. Deposit SPL tokens (native SPL Token Transfer, auto-derives sender ATA)
+node packages/cli/bin/ratum.mjs deposit --vault <PDA> --amount <RAW_U64> --json
+
+# 6. Withdraw SPL tokens (authority-signed, idempotently creates dest ATA if omitted)
+node packages/cli/bin/ratum.mjs withdraw --vault <PDA> --amount <RAW_U64> --json
+```
+
+Override network or program with `--rpc <URL>` / `--program <ID>` (or `RATUM_RPC_URL` / `RATUM_PROGRAM_ID`).
+
+### 2. TypeScript SDK (`@ratum/sdk`)
+
+Zero runtime dependencies beyond `@solana/web3.js` ([`packages/sdk/`](packages/sdk/)):
+
+```ts
+import { Connection, Keypair, PublicKey } from "@solana/web3.js";
+import {
+  RATUM_PROGRAM_ID,
+  deriveVaultPda,
+  createInitInstruction,
+  createWithdrawInstruction,
+  fetchVault,
+} from "@ratum/sdk";
+
+const connection = new Connection("https://api.mainnet-beta.solana.com");
+const authority = new PublicKey("<YOUR_AUTHORITY_PUBKEY>");
+const tokenAccount = Keypair.generate().publicKey;
+
+// 1. Derive canonical Vault PDA: ["vault", authority, token_account]
+const [vaultPda] = deriveVaultPda(authority, tokenAccount, RATUM_PROGRAM_ID);
+
+// 2. Build Init instruction (unlockSlot = 0n for standard, >0n for timed, U64_MAX for honeypot)
+const initIx = createInitInstruction({
+  authority,
+  tokenAccount,
+  unlockSlot: 0n,
+});
+
+// 3. Read live vault state & SPL balance
+const vault = await fetchVault(connection, vaultPda);
+
+// 4. Build Withdraw instruction
+const withdrawIx = createWithdrawInstruction({
+  authority,
+  vaultPda,
+  tokenAccount,
+  destTokenAccount: new PublicKey("<DEST_SPL_TOKEN_ACCOUNT>"),
+  amount: 1_000_000n,
+});
+```
+
+### 3. AI Agent Discovery & On-Chain Metadata
+
+- **LLM / Agent Index:** [`llms.txt`](llms.txt)
+- **Drop-in Agent Skill:** [`SKILL.md`](SKILL.md) (compatible with Antigravity, Claude Code, OpenClaw, `pay.sh`, `robotic.sh`)
+- **Wire Spec & IDL:** [`SPEC.md`](SPEC.md) · [`idl/ratum.json`](idl/ratum.json)
+- **On-Chain Program Metadata Program (Canonical & Immutable):**
+  - **IDL PDA:** `HzzmXjnN2xU3DdYqt2u8W4aw4i7VTKJ1LxxBMSbbn3QB` (`npx @solana-program/program-metadata fetch idl raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`)
+  - **`security.txt` PDA:** `DR4eJWimENXDsP7Z9vnY2Xy9FP2u92xzp9Jo27NTsG2s` (`npx @solana-program/program-metadata fetch security raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`)

@@ -15,8 +15,9 @@ Compatible with **pay.sh**, **robotic.sh**, **Antigravity**, **Claude Code**, an
 
 - **CLI:** `npx @ratum/cli` (or local `node packages/cli/bin/ratum.mjs`)
 - **Runtime dependency:** `@solana/web3.js` only (zero third-party CLI frameworks, no `solana` binary needed)
-- **Default Devnet Program ID:** `A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA`
-- **Default RPC:** `https://api.devnet.solana.com` (override with `--rpc <URL>` or `RATUM_RPC_URL`)
+- **Default Mainnet Program ID (Immutable):** `raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`
+- **Devnet Program ID:** `A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA`
+- **Default RPC:** `https://api.mainnet-beta.solana.com` (override with `--rpc <URL>` or `RATUM_RPC_URL`)
 - **Canonical sBPF v3 SHA-256 (`9,880 B`):** `52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81`
 
 ## Safety Rules for Autonomous Agents
@@ -39,7 +40,7 @@ Returns the complete protocol specification, binary SHA-256, 7 Lean 4 theorems, 
 
 ### 2. Verify Live On-Chain Bytecode (Pure RPC)
 ```bash
-npx @ratum/cli verify --rpc https://api.devnet.solana.com --program A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA --json
+npx @ratum/cli verify --rpc https://api.mainnet-beta.solana.com --program raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe --json
 ```
 Fetches the Upgradeable Loader Program + ProgramData accounts over RPC, slices `[45 .. 45 + 9880]`, computes SHA-256 locally with Node `crypto`, checks trailing padding bytes, and reports whether upgrade authority is burned (`immutable`). Exits `0` only if `verified: true`.
 

@@ -21,10 +21,10 @@ const CLI_VERSION = "0.2.0";
 const DEFAULT_RPC_URL =
   process.env.RATUM_RPC_URL ??
   process.env.SOLANA_RPC_URL ??
-  "https://api.devnet.solana.com";
+  "https://api.mainnet-beta.solana.com";
 const DEFAULT_PROGRAM_ID =
   process.env.RATUM_PROGRAM_ID ??
-  "A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA";
+  "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe";
 
 const SPL_TOKEN_PROGRAM_ID = new PublicKey(
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
@@ -65,8 +65,9 @@ const PROTOCOL_DIGEST = {
   summary:
     "Minimal, formally verified SPL Token vault written in Lean 4 and compiled directly to certified Solana sBPF v3 (9,880 B) via lean-svm.",
   repository: "https://github.com/JoeStrangeQ/ratum",
+  mainnetProgramId: "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe",
   devnetProgramId: "A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA",
-  defaultRpc: "https://api.devnet.solana.com",
+  defaultRpc: "https://api.mainnet-beta.solana.com",
   binary: {
     sizeBytes: EXPECTED_ELF_SIZE,
     instructionCount: 1143,
