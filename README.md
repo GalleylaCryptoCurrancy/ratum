@@ -4,6 +4,14 @@
 
 *Ratum* (Latin: ratified, proven, fixed) — a Percolator-minimal, formally verified SPL Token vault written in **Lean 4** and compiled directly to certified **Solana sBPF v3** (`9,880 B`) via `lean-svm`, paired with an overlapping Obsidian Dark Platinum Mac desktop UI and a dual canary-honeypot / proof-bounty verification architecture.
 
+## Thesis
+
+Every major on-chain exploit starts the same way: a bloated contract, a trusted human audit, and an edge case nobody read.
+
+**The next era of on-chain storage will not be audited — it will be proven.** When custody is reduced to its irreducible core (two instructions, one 81-byte account, zero heap, zero writable globals) and written in Lean 4, security stops being a social consensus and becomes a mathematical invariant. Compiled directly to an immutable `9,880 B` Solana sBPF v3 binary via `lean-svm`, Ratum's safety does not depend on who reviewed it, who holds an upgrade key, or which signature scheme signs tomorrow — whether human, multisig, autonomous AI agent, or post-quantum key.
+
+**Audits are opinions. Proofs are physics.**
+
 ## Protocol Architecture (v0.2)
 
 - **2 instructions:** `Init`, `Withdraw` (deposits use native SPL Token `Transfer` — zero redundant program surface).
