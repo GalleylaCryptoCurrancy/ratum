@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/ratum-logo.jpg" width="72" height="72" alt="Ratum" />
+</p>
+
 # Ratum (`ratum.xyz`)
 
 **Audits are opinions. Proofs are physics.**
