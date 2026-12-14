@@ -75,28 +75,36 @@ Strictly **6 Solana syscalls** across the entire 9,880-byte binary (`0` writable
 
 Ratum is permissionless and immutable on Solana Mainnet-Beta (`raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`). Anyone — humans, protocols, or autonomous AI agents — can integrate directly via the CLI, TypeScript SDK, or canonical on-chain IDL.
 
-### 1. CLI (`@ratum/cli`)
+### 1. One-Line CLI Install (`ratum`)
 
-Single dependency (`@solana/web3.js`), pure-RPC verification (no `solana` CLI required), and deterministic `--json` output on every command:
+Install the CLI in one command (Node.js ≥ 18, single runtime dependency `@solana/web3.js`, pure-RPC verification, deterministic `--json` output on every command):
 
 ```bash
-# 1. Ingest full protocol spec, discriminators, errors, and proofs
-node packages/cli/bin/ratum.mjs digest --json
+curl -fsSL https://ratum.xyz/install.sh | sh
+# or directly from GitHub:
+curl -fsSL https://raw.githubusercontent.com/JoeStrangeQ/ratum/main/scripts/install.sh | sh
+```
 
-# 2. Cryptographically verify live on-chain bytecode SHA-256 & immutability
-node packages/cli/bin/ratum.mjs verify --json
+Then run directly:
+
+```bash
+# 1. Cryptographically verify live on-chain bytecode SHA-256 & immutability
+ratum verify --json
+
+# 2. Ingest full protocol spec, discriminators, errors, and proofs
+ratum digest --json
 
 # 3. Discover all vaults owned by an authority with live SPL balances
-node packages/cli/bin/ratum.mjs list --authority <PUBKEY> --json
+ratum list --authority <PUBKEY> --json
 
 # 4. Atomically create a vault in 1 tx (0 = standard, >0 = timed, max = permanent honeypot)
-node packages/cli/bin/ratum.mjs init --mint <MINT> [--unlock-slot <U64>] --json
+ratum init --mint <MINT> [--unlock-slot <U64>] --json
 
 # 5. Deposit SPL tokens (native SPL Token Transfer, auto-derives sender ATA)
-node packages/cli/bin/ratum.mjs deposit --vault <PDA> --amount <RAW_U64> --json
+ratum deposit --vault <PDA> --amount <RAW_U64> --json
 
 # 6. Withdraw SPL tokens (authority-signed, idempotently creates dest ATA if omitted)
-node packages/cli/bin/ratum.mjs withdraw --vault <PDA> --amount <RAW_U64> --json
+ratum withdraw --vault <PDA> --amount <RAW_U64> --json
 ```
 
 Override network or program with `--rpc <URL>` / `--program <ID>` (or `RATUM_RPC_URL` / `RATUM_PROGRAM_ID`).
