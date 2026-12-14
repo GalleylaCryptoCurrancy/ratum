@@ -1,0 +1,12 @@
+{
+  "programId": "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe",
+  "network": "mainnet-beta",
+  "soBytes": 9880,
+  "soSha256": "52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81",
+  "certified": true,
+  "theoremsAudited": 10,
+  "immutable": true,
+  "deployedAt": "2026-12-14T08:19:35Z",
+  "explorerUrl": "https://explorer.solana.com/address/raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe",
+  "frozenAt": "2026-12-14T08:21:08Z"
+}

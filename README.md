@@ -4,7 +4,7 @@
 
 *Ratum* (Latin: ratified, proven, fixed) — a Percolator-minimal, formally verified SPL Token vault written in **Lean 4** and compiled directly to certified **Solana sBPF v3** (`9,880 B`) via `lean-svm`, paired with an overlapping Obsidian Dark Platinum Mac desktop UI and a dual canary-honeypot / proof-bounty verification architecture.
 
-## Radical Minimalism (v0.2)
+## Protocol Architecture (v0.2)
 
 - **2 instructions:** `Init`, `Withdraw` (deposits use native SPL Token `Transfer` — zero redundant program surface).
 - **1 account (`Vault`, 81 bytes):** `disc (8) | authority (32) | token_account (32) | unlock_slot (8) | bump (1)`.
@@ -13,6 +13,7 @@
   - `unlock_slot = u64::MAX`: Permanent Honeypot (unwithdrawable)
 - **8 error codes:** `6000`–`6007`.
 - **Signature-scheme agnostic (Agent-ready & Quantum-ready):** Zero hardcoded Ed25519 cryptography — delegates purely to Solana's native signer check (`Account.isSigner = true`). Works today with Ledger & Squads v4 multisigs, and automatically inherits post-quantum security when Solana adopts native PQ signers.
+- **Live Mainnet Program ID (Immutable):** `raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`
 - **Live Devnet Program ID:** `A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA`
 
 ---
@@ -55,55 +56,3 @@ Strictly **6 Solana syscalls** across the entire 9,880-byte binary (`0` writable
 - `sol_get_rent_sysvar` (`1` call site)
 - `sol_invoke_signed_c` (`1` call site)
 - `sol_log_` (`10` call sites)
-
----
-
-## Commands
-
-```bash
-./scripts/build.sh                    # lake build + certified build/ratum.so (9,880 B)
-./scripts/check-proofs.sh             # 7 theorems, Hygiene audit, 0 sorry, standard axioms
-python3 scripts/audit-binary.py       # ELF64 stateless check + 6-syscall allowlist + SHA-256
-./scripts/test.sh                     # 26 LiteSVM functional + adversarial tests
-cargo test --release --test fuzz_ratum -- --nocapture          # 10,000-case fuzzer
-cargo test --release --test redteam_penetration -- --nocapture  # 7-vector red-team suite
-./scripts/audit-supply-chain.sh       # SHA-256, dependency allowlist, gitignore & CSP check
-./scripts/attack-sandbox.sh           # local whitehat / AI-agent honeypot harness
-./scripts/verify-bounty.sh --all      # verify Lean Directory-style bounty challenges
-node scripts/e2e-devnet.mjs           # 12-check live Solana Devnet E2E verification
-./scripts/deploy-mainnet.sh --dry-run # mainnet pre-flight gates + exact SOL cost table
-pnpm --filter @ratum/sdk test        # 18 SDK unit tests
-pnpm --filter @ratum/web dev         # Obsidian Dark Platinum Mac desktop UI
-```
-
----
-
-## Mainnet Deployment & Cost
-
-`scripts/deploy-mainnet.sh` defaults to `--dry-run` (never touches mainnet without explicit confirmation flags) and enforces three pre-flight gates before any deploy: `3/3 CERTIFIED` markers in `build/ratum.build.log`, `check-proofs.sh` (7/7 irreducible theorems + `LeanSVM.Verify.Hygiene`), and `test.sh` (26/26 LiteSVM tests).
-
-```bash
-# 1. Dry-run: run all pre-flight gates + dynamic `solana rent` cost table
-./scripts/deploy-mainnet.sh --dry-run
-
-# 2. Live mainnet deploy (verifies on-chain bytecode SHA-256 & writes deploy/mainnet-release.json)
-./scripts/deploy-mainnet.sh --live --confirm-mainnet --exact-len     # minimal rent (--max-len 9880)
-./scripts/deploy-mainnet.sh --live --confirm-mainnet --upgradeable   # 2x ProgramData buffer
-
-# 3. Permanently freeze upgrade authority (verifies on-chain bytecode first; IRREVERSIBLE)
-./scripts/deploy-mainnet.sh --freeze-immutable <PROGRAM_ID> --confirm-freeze
-```
-
-Exact dynamic cost for `build/ratum.so` (`9,880 B`, via `solana rent` on Agave CLI `4.4.2`):
-
-| Item | Size | Cost (SOL) |
-| --- | ---: | ---: |
-| Program account | `36 B` | `0.000422300 SOL` |
-| ProgramData (`--exact-len`) | `9,933 B` | `0.025907075 SOL` |
-| ProgramData (`--upgradeable`, 2× buffer) | `19,821 B` | `0.051368675 SOL` |
-| Write tx fees (`11` chunks × `0.000005` + `0.001` priority buffer) | — | `0.001055000 SOL` |
-| **Total Deploy (`--exact-len`)** | — | **`0.027384375 SOL`** |
-| **Total Deploy (`--upgradeable` 2×)** | — | **`0.052845975 SOL`** |
-| **Per-user Vault Creation** (`81 B` PDA + `165 B` SPL Token Account) | `246 B` | **`0.001292650 SOL`** |
-
-Release metadata schema: [`deploy/mainnet-release.example.json`](deploy/mainnet-release.example.json). Persistent program keypair `deploy/mainnet-program-keypair.json` is gitignored via `deploy/*-keypair.json`.

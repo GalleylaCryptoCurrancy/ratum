@@ -16,7 +16,7 @@ use solana_transaction::Transaction;
 use solana_transaction_error::TransactionError;
 use spl_token_interface::state::{Account as TokenAccount, AccountState, Mint};
 
-pub const DEFAULT_PROGRAM_ID_STR: &str = "Vau1ty1111111111111111111111111111111111111";
+pub const DEFAULT_PROGRAM_ID_STR: &str = "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe";
 
 pub const SPL_TOKEN_PROGRAM_ID: Pubkey = spl_token_interface::ID;
 pub const SYSTEM_PROGRAM_ID: Pubkey = solana_sdk_ids::system_program::ID;

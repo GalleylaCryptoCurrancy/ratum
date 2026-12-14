@@ -1,0 +1,14 @@
+{
+  "name": "Ratum",
+  "project_url": "https://ratum.xyz",
+  "contacts": [
+    "email:security@ratum.xyz"
+  ],
+  "policy": "https://github.com/JoeStrangeQ/ratum/blob/main/bounties/README.md",
+  "source_code": "https://github.com/JoeStrangeQ/ratum",
+  "auditors": [
+    "Lean 4 Formal Verification (lean-svm 3/3 CERTIFIED, 7/7 theorems, SHA-256 52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81)"
+  ],
+  "description": "Minimal, formally verified SPL Token vault written in Lean 4 and compiled to certified sBPF v3 via lean-svm (2 instructions, 81-byte Vault, 9,880 B immutable binary, clean-room reproducible via Dockerfile.repro).",
+  "version": "0.2.0"
+}

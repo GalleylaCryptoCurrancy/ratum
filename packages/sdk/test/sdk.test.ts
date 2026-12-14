@@ -69,7 +69,7 @@ describe("constants & discriminators", () => {
   });
 
   it("matches canonical program IDs", () => {
-    expect(RATUM_PROGRAM_ID.toBase58()).toBe("Vau1ty1111111111111111111111111111111111111");
+    expect(RATUM_PROGRAM_ID.toBase58()).toBe("raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe");
     expect(SPL_TOKEN_PROGRAM_ID.toBase58()).toBe("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
     expect(SYSTEM_PROGRAM_ID.toBase58()).toBe("11111111111111111111111111111111");
   });
@@ -248,8 +248,8 @@ describe("Error codes & IDL consistency", () => {
 
     // 6005 = 0x1775 (Locked)
     const parsedHex = parseRatumErrorFromLogs([
-      "Program Vau1ty1111111111111111111111111111111111111 invoke [1]",
-      "Program Vau1ty1111111111111111111111111111111111111 failed: custom program error: 0x1775",
+      "Program raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe invoke [1]",
+      "Program raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe failed: custom program error: 0x1775",
     ]);
     expect(parsedHex?.code).toBe(RatumErrorCode.Locked);
 

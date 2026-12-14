@@ -1,7 +1,7 @@
 import { PublicKey } from "@solana/web3.js";
 
 /** Default Ratum Program ID (base58). The on-chain program verifies ctx.programId dynamically. */
-export const RATUM_PROGRAM_ID_STR = "Vau1ty1111111111111111111111111111111111111";
+export const RATUM_PROGRAM_ID_STR = "raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe";
 export const RATUM_PROGRAM_ID = new PublicKey(RATUM_PROGRAM_ID_STR);
 
 /** SPL Token Program ID. */
