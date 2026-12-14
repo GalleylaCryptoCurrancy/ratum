@@ -1,0 +1,6 @@
+# Copy this file to PAYOUT.txt in this directory when submitting your PR.
+# Replace the placeholder values below with your Solana payout details.
+
+SOLANA_ADDRESS: <YOUR_BASE58_SOLANA_WALLET_ADDRESS>
+GITHUB_HANDLE: <YOUR_GITHUB_USERNAME>
+CLAIM_TYPE: proof # or "refutation"

@@ -1,0 +1,47 @@
+# Clean-room reproducible build & proof verification for Ratum (Linux x86_64).
+#
+# Usage:
+#   docker build --platform linux/amd64 -f Dockerfile.repro -t ratum-repro .
+#   docker run --rm ratum-repro
+#
+# Expected build/ratum.so SHA-256:
+#   52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81
+
+FROM ubuntu:24.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV EXPECTED_SHA256="52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81"
+ENV ELAN_HOME="/root/.elan"
+ENV PATH="${ELAN_HOME}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    coreutils \
+    curl \
+    git \
+    python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+# Install elan and the exact pinned Lean toolchain from lean-toolchain.
+COPY lean-toolchain ./
+RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+    | sh -s -- -y --default-toolchain none \
+    && TOOLCHAIN="$(tr -d '[:space:]' < lean-toolchain)" \
+    && elan toolchain install "$TOOLCHAIN" \
+    && elan default "$TOOLCHAIN" \
+    && lean --version \
+    && lake --version
+
+# Copy repository and strip any pre-existing build caches for a true clean-room build.
+COPY . .
+RUN rm -rf .lake build
+
+# Run certified sBPF v3 compilation (3/3 CERTIFIED) and proof/hygiene audit (7/7 theorems).
+RUN ./scripts/build.sh \
+    && ./scripts/check-proofs.sh \
+    && sha256sum build/ratum.so | tee build/ratum.so.sha256
+
+CMD ["bash", "-euo", "pipefail", "-c", "sha256sum build/ratum.so && ACTUAL=$(sha256sum build/ratum.so | awk '{print $1}') && test \"$ACTUAL\" = \"$EXPECTED_SHA256\" && echo \"MATCH: $ACTUAL\""]

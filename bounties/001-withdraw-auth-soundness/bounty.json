@@ -1,0 +1,23 @@
+{
+  "id": "001",
+  "slug": "withdraw-auth-soundness",
+  "title": "Withdraw Authorization Soundness",
+  "kind": "proof-or-refutation",
+  "status": "open",
+  "reward": {
+    "amount": "2500",
+    "currency": "USDC",
+    "decimals": 6,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "summary": "Prove (or refute via counterexample) that no Withdraw instruction can succeed unless account 0 is a transaction signer whose public key equals vault.authority and the Vault account passes owner, size (81 bytes), and RATUM002 discriminator checks.",
+  "challengeFile": "Challenge.lean",
+  "solutionFile": "Solution.lean",
+  "targetTheorem": "Ratum.Bounties.WithdrawAuthSoundness.withdraw_requires_authority_signer",
+  "specRef": "SPEC.md#32-withdraw",
+  "allowedAxioms": ["propext", "Classical.choice", "Quot.sound"],
+  "sponsor": "Ratum Core",
+  "createdAt": "2026-12-12",
+  "claimedBy": null,
+  "txSignature": null
+}

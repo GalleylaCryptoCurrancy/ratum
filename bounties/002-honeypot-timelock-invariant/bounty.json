@@ -1,0 +1,23 @@
+{
+  "id": "002",
+  "slug": "honeypot-timelock-invariant",
+  "title": "Honeypot Timelock Invariant",
+  "kind": "proof-or-refutation",
+  "status": "open",
+  "reward": {
+    "amount": "2500",
+    "currency": "USDC",
+    "decimals": 6,
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "summary": "Prove (or refute via counterexample) that for any vault with unlock_slot > 0, Withdraw is rejected with Locked (6005) whenever clock.slot < vault.unlock_slot, and that a permanent honeypot (unlock_slot == u64::MAX) rejects all withdrawals at every slot < 2^64 - 1.",
+  "challengeFile": "Challenge.lean",
+  "solutionFile": "Solution.lean",
+  "targetTheorem": "Ratum.Bounties.HoneypotTimelockInvariant.honeypot_locked_before_unlock_slot",
+  "specRef": "SPEC.md#32-withdraw",
+  "allowedAxioms": ["propext", "Classical.choice", "Quot.sound"],
+  "sponsor": "Ratum Core",
+  "createdAt": "2026-12-12",
+  "claimedBy": null,
+  "txSignature": null
+}

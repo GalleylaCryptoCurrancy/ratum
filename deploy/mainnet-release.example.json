@@ -1,0 +1,11 @@
+{
+  "programId": "RATUM11111111111111111111111111111111111111",
+  "network": "mainnet-beta",
+  "soBytes": 9880,
+  "soSha256": "52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81",
+  "certified": true,
+  "theoremsAudited": 10,
+  "immutable": false,
+  "deployedAt": "2026-12-13T00:00:00Z",
+  "explorerUrl": "https://explorer.solana.com/address/RATUM11111111111111111111111111111111111111"
+}

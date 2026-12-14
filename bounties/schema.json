@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ratum.dev/schemas/bounty.schema.json",
+  "title": "Ratum Bounty Specification",
+  "description": "Schema for individual Ratum formal proof, refutation, or honeypot bounty manifests (bounty.json).",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "kind",
+    "status",
+    "reward",
+    "summary",
+    "challengeFile",
+    "targetTheorem",
+    "specRef"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{3}$",
+      "description": "Zero-padded 3-digit bounty identifier (e.g. '001')."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL-safe kebab-case slug matching the directory suffix."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["proof", "refutation", "proof-or-refutation", "honeypot"],
+      "description": "Whether the bounty rewards a formal proof, a counterexample refutation, either, or an on-chain honeypot drain."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "claimed", "expired", "cancelled"]
+    },
+    "reward": {
+      "type": "object",
+      "required": ["amount", "currency", "decimals"],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "Human-readable reward amount (e.g. '2500')."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USDC", "SOL", "USDT"]
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "mint": {
+          "type": "string",
+          "description": "Optional SPL Token mint address on Solana."
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "challengeFile": {
+      "type": "string",
+      "pattern": "\\.lean$",
+      "description": "Relative path to the Lean 4 challenge file."
+    },
+    "solutionFile": {
+      "type": "string",
+      "pattern": "\\.lean$",
+      "description": "Expected relative path for a claimant's Lean 4 solution file."
+    },
+    "targetTheorem": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fully qualified Lean 4 theorem name to prove or refute."
+    },
+    "specRef": {
+      "type": "string",
+      "description": "Section reference in SPEC.md (e.g. 'SPEC.md#33-withdraw')."
+    },
+    "allowedAxioms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      "default": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "sponsor": {
+      "type": "string",
+      "description": "Optional sponsor name or Solana pubkey."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "claimedBy": {
+      "type": ["string", "null"]
+    },
+    "txSignature": {
+      "type": ["string", "null"]
+    }
+  }
+}

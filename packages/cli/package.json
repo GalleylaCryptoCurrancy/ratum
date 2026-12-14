@@ -1,0 +1,35 @@
+{
+  "name": "@ratum/cli",
+  "version": "0.2.0",
+  "description": "Zero-bloat, agent-friendly CLI for Ratum — formally verified SPL Token vault in Lean 4 compiled to Solana sBPF v3",
+  "type": "module",
+  "bin": {
+    "ratum": "./bin/ratum.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "keywords": [
+    "solana",
+    "vault",
+    "ratum",
+    "lean4",
+    "formal-verification",
+    "sbpf",
+    "spl-token",
+    "cli",
+    "ai-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JoeStrangeQ/ratum.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0"
+  }
+}

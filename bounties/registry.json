@@ -1,0 +1,52 @@
+{
+  "version": "0.1.0",
+  "programId": "Vau1ty1111111111111111111111111111111111111",
+  "updatedAt": "2026-12-12",
+  "honeypots": [
+    {
+      "id": "hp-001",
+      "name": "Genesis Permanent USDC Honeypot (Devnet)",
+      "cluster": "devnet",
+      "vaultPda": "11111111111111111111111111111111",
+      "authority": "11111111111111111111111111111111",
+      "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "tokenAccount": "11111111111111111111111111111111",
+      "nonce": "0",
+      "mode": 1,
+      "unlockSlot": "18446744073709551615",
+      "rewardDisplay": "1,000 USDC (Devnet)",
+      "status": "planned",
+      "notes": "Placeholder entry until first certified devnet deployment is live."
+    }
+  ],
+  "proofBounties": [
+    {
+      "id": "001",
+      "slug": "withdraw-auth-soundness",
+      "path": "bounties/001-withdraw-auth-soundness",
+      "title": "Withdraw Authorization Soundness",
+      "kind": "proof-or-refutation",
+      "status": "open",
+      "reward": {
+        "amount": "2500",
+        "currency": "USDC",
+        "decimals": 6
+      },
+      "targetTheorem": "Ratum.Bounties.WithdrawAuthSoundness.withdraw_requires_authority_signer"
+    },
+    {
+      "id": "002",
+      "slug": "honeypot-timelock-invariant",
+      "path": "bounties/002-honeypot-timelock-invariant",
+      "title": "Honeypot Timelock Invariant",
+      "kind": "proof-or-refutation",
+      "status": "open",
+      "reward": {
+        "amount": "2500",
+        "currency": "USDC",
+        "decimals": 6
+      },
+      "targetTheorem": "Ratum.Bounties.HoneypotTimelockInvariant.honeypot_locked_before_unlock_slot"
+    }
+  ]
+}

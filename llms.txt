@@ -1,0 +1,63 @@
+# Ratum
+
+> Audits are opinions. Proofs are physics.
+
+Ratum is a minimal, formally verified SPL Token vault written in **Lean 4** and compiled directly to certified **Solana sBPF v3** (`9,880 B`) via `lean-svm`.
+
+## Why Agents Use Ratum
+
+- **Mathematically Proven Custody:** 7/7 irreducible Lean 4 theorems (`0 sorry`, `0 admit`, standard axioms `[propext, Classical.choice, Quot.sound]`, `LeanSVM.Verify.Hygiene` PASSED).
+- **Zero-Trust On-Chain Verification:** Any agent can verify exact SHA-256 parity of the live on-chain ProgramData bytecode (`52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81`) via pure Solana RPC — no `solana` CLI required.
+- **Radical Minimalism:** 2 instructions (`Init`, `Withdraw`), 1 account (`Vault`, 81 B), 8 error codes (`6000`–`6007`), 0 heap allocations, 0 writable globals, 6 audited syscalls. Deposits use native SPL Token `Transfer`.
+- **Signature-Scheme Agnostic:** Delegates purely to Solana's native `Account.isSigner` check (works with hot agent keys, Ledger, Squads v4 multisigs, and future native post-quantum signers).
+- **Adversarially Battle-Tested:** 10,000 fuzz cases (`1,826` attacks blocked, `0` stolen) + 7 red-team penetration vectors (`0` stolen) + 26 LiteSVM tests + 12 live Devnet E2E checks.
+- **Low Mainnet Cost:** `0.02738 SOL` immutable deploy (`--exact-len`), `0.00129 SOL` per vault creation.
+
+## Live Devnet Deployment
+
+- **Program ID:** `A4Upp78sJ5fncc2iAst677aw1Ct7dvMxHq3hNTHczbGA`
+- **RPC:** `https://api.devnet.solana.com`
+- **Canonical Binary Size:** `9,880` bytes (`1,143` sBPF v3 instructions, `3/3 CERTIFIED`)
+- **Canonical Binary SHA-256:** `52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81`
+
+## Agent CLI Quickstart (`@ratum/cli`)
+
+Every command supports `--json`, `--rpc <URL>`, and `--program <ID>`. Runtime dependency: `@solana/web3.js` only.
+
+```bash
+# 1. Ingest full protocol spec, discriminators, errors, and proofs as JSON
+npx @ratum/cli digest --json
+
+# 2. Cryptographically verify live on-chain bytecode SHA-256 & immutability
+npx @ratum/cli verify --json
+
+# 3. Discover all vaults owned by an authority with live SPL balances
+npx @ratum/cli list --authority <PUBKEY> --json
+
+# 4. Atomically create a vault in 1 tx (0 = standard, >0 = timed, max = permanent honeypot)
+npx @ratum/cli init --mint <MINT> [--unlock-slot <U64>] --json
+
+# 5. Deposit SPL tokens (native SPL Token Transfer, auto-derives sender ATA)
+npx @ratum/cli deposit --vault <PDA> --amount <RAW_U64> --json
+
+# 6. Withdraw SPL tokens (authority-signed, idempotently creates dest ATA if omitted)
+npx @ratum/cli withdraw --vault <PDA> --amount <RAW_U64> --json
+```
+
+## Protocol Surface (v0.2)
+
+- **Vault PDA Seeds:** `["vault", authority (32B), token_account (32B)]`
+- **Vault Account (81 B):** `disc "RATUM002" (8B) | authority (32B) | token_account (32B) | unlock_slot (u64 LE, 8B) | bump (1B)`
+- **Init (`0x3254494e49544c56` / `VLTINIT2`, 16 B):** `disc (8B) | unlock_slot (8B)`
+- **Withdraw (`0x3257524448544957` / `WITHDRW2`, 16 B):** `disc (8B) | amount (8B)`
+- **Errors:** `6000` `BadData`, `6001` `BadPda`, `6002` `AlreadyInit`, `6003` `BadVault`, `6004` `Unauthorized`, `6005` `Locked`, `6006` `BadToken`, `6007` `BadProgram`
+
+## Repository Links
+
+- [SPEC.md](https://github.com/JoeStrangeQ/ratum/blob/main/SPEC.md): Exact binary wire format, account layout, and error specification
+- [SKILL.md](https://github.com/JoeStrangeQ/ratum/blob/main/SKILL.md): Drop-in AI agent skill (`pay.sh`, `robotic.sh`, Antigravity, Claude Code, OpenClaw)
+- [Ratum/Proofs.lean](https://github.com/JoeStrangeQ/ratum/blob/main/Ratum/Proofs.lean): 7 irreducible Lean 4 formal proofs
+- [docs/BINARY_AUDIT.md](https://github.com/JoeStrangeQ/ratum/blob/main/docs/BINARY_AUDIT.md): ELF64 statelessness & 6-syscall allowlist audit
+- [docs/AGENT_DISTRIBUTION.md](https://github.com/JoeStrangeQ/ratum/blob/main/docs/AGENT_DISTRIBUTION.md): Distribution & registry guide (`pay.sh`, `robotic.sh`, `lean.directory`, npm)
+- [idl/ratum.json](https://github.com/JoeStrangeQ/ratum/blob/main/idl/ratum.json): Machine-readable IDL
+- [Dockerfile.repro](https://github.com/JoeStrangeQ/ratum/blob/main/Dockerfile.repro): Clean-room reproducible sBPF v3 build

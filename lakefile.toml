@@ -1,0 +1,10 @@
+name = "ratum"
+version = "0.1.0"
+defaultTargets = ["Ratum"]
+
+[[require]]
+name = "lean-svm"
+path = "vendor/lean-svm"
+
+[[lean_lib]]
+name = "Ratum"

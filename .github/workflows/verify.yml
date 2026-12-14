@@ -1,0 +1,73 @@
+name: Verify Certified Build & Proofs
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EXPECTED_SHA256: "52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81"
+
+jobs:
+  verify:
+    name: Clean-Room Build, Proofs & LiteSVM Suite (Linux x86_64)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean toolchain via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          TOOLCHAIN="$(tr -d '[:space:]' < lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
+          lean --version
+          lake --version
+
+      - name: Clean-room certified sBPF v3 build (3/3 CERTIFIED)
+        run: |
+          rm -rf .lake build
+          ./scripts/build.sh
+
+      - name: Verify bit-for-bit reproducible SHA-256
+        run: |
+          ACTUAL_SHA256="$(sha256sum build/ratum.so | awk '{print $1}')"
+          echo "Expected SHA-256: $EXPECTED_SHA256"
+          echo "Actual   SHA-256: $ACTUAL_SHA256"
+          if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
+            echo "::error::SHA-256 mismatch for build/ratum.so (expected $EXPECTED_SHA256, got $ACTUAL_SHA256)"
+            exit 1
+          fi
+          echo "OK: build/ratum.so matches pinned reproducible SHA-256."
+
+      - name: Check proofs, hygiene & axiom audit (7/7 theorems)
+        run: ./scripts/check-proofs.sh
+
+      - name: Audit sBPF binary (if script present)
+        run: |
+          if [[ -f scripts/audit-binary.py ]]; then
+            python3 scripts/audit-binary.py
+          else
+            echo "scripts/audit-binary.py not present; skipping."
+          fi
+
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show
+          rustc --version
+          cargo --version
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run LiteSVM functional, adversarial & fuzz tests
+        run: ./scripts/test.sh

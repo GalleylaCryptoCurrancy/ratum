@@ -1,0 +1,142 @@
+{
+  "address": "Vau1ty1111111111111111111111111111111111111",
+  "metadata": {
+    "name": "ratum",
+    "version": "0.2.0",
+    "spec": "0.2.0",
+    "description": "Minimal, formally verified SPL Token vault written in Lean 4 and compiled to certified sBPF v3 via lean-svm (2 instructions, 81-byte Vault, 8 errors)."
+  },
+  "instructions": [
+    {
+      "name": "init",
+      "docs": [
+        "Initialize a new 81-byte Vault PDA and bind it to an SPL Token account owned by vault_pda."
+      ],
+      "discriminator": [86, 76, 84, 73, 78, 73, 84, 50],
+      "discriminator_ascii": "VLTINIT2",
+      "discriminator_u64_le": "0x3254494e49544c56",
+      "data_size": 16,
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "docs": ["Vault owner / sponsor and rent payer."]
+        },
+        {
+          "name": "vault_pda",
+          "writable": true,
+          "signer": false,
+          "pda": {
+            "seeds": [
+              { "kind": "const", "value": [118, 97, 117, 108, 116] },
+              { "kind": "account", "path": "authority" },
+              { "kind": "account", "path": "token_account" }
+            ]
+          },
+          "docs": ["Uninitialized canonical PDA storing the 81-byte Vault."]
+        },
+        {
+          "name": "token_account",
+          "writable": false,
+          "signer": false,
+          "docs": ["SPL Token account owned by vault_pda with no delegate and no close authority."]
+        },
+        {
+          "name": "token_program",
+          "writable": false,
+          "signer": false,
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "writable": false,
+          "signer": false,
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        { "name": "unlock_slot", "type": "u64" }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Withdraw SPL tokens from token_account to dest_token_account. Requires authority signature and, if unlock_slot > 0, clock.slot >= unlock_slot."
+      ],
+      "discriminator": [87, 73, 84, 72, 68, 82, 87, 50],
+      "discriminator_ascii": "WITHDRW2",
+      "discriminator_u64_le": "0x3257524448544957",
+      "data_size": 16,
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": false,
+          "signer": true,
+          "docs": ["Vault authority; must match vault.authority."]
+        },
+        {
+          "name": "vault_pda",
+          "writable": false,
+          "signer": false,
+          "docs": ["Initialized 81-byte Vault PDA owned by the Ratum program."]
+        },
+        {
+          "name": "token_account",
+          "writable": true,
+          "signer": false,
+          "docs": ["Source SPL Token account matching vault.token_account."]
+        },
+        {
+          "name": "dest_token_account",
+          "writable": true,
+          "signer": false,
+          "docs": ["Destination SPL Token account; must differ from token_account."]
+        },
+        {
+          "name": "token_program",
+          "writable": false,
+          "signer": false,
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [82, 65, 84, 85, 77, 48, 48, 50],
+      "discriminator_ascii": "RATUM002",
+      "discriminator_u64_le": "0x3230304d55544152",
+      "size": 81
+    }
+  ],
+  "types": [
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "disc", "type": "u64", "offset": 0, "size": 8 },
+          { "name": "authority", "type": "pubkey", "offset": 8, "size": 32 },
+          { "name": "token_account", "type": "pubkey", "offset": 40, "size": 32 },
+          { "name": "unlock_slot", "type": "u64", "offset": 72, "size": 8 },
+          { "name": "bump", "type": "u8", "offset": 80, "size": 1 }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "BadData", "msg": "Wrong instruction data length, unknown discriminator, or amount == 0" },
+    { "code": 6001, "name": "BadPda", "msg": "PDA does not match canonical derivation" },
+    { "code": 6002, "name": "AlreadyInit", "msg": "vault_pda is already initialized" },
+    { "code": 6003, "name": "BadVault", "msg": "Wrong vault owner, length != 81, or bad discriminator" },
+    { "code": 6004, "name": "Unauthorized", "msg": "Missing signer or authority != vault.authority" },
+    { "code": 6005, "name": "Locked", "msg": "clock.slot < vault.unlock_slot" },
+    { "code": 6006, "name": "BadToken", "msg": "Token account mismatch, backdoor delegate/close_authority, dest == src, or insufficient balance" },
+    { "code": 6007, "name": "BadProgram", "msg": "Wrong SPL Token or System program ID" }
+  ]
+}
