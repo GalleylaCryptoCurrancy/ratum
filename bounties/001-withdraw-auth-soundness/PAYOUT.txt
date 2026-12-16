@@ -1,0 +1,3 @@
+SOLANA_ADDRESS: FMhUv4VukPN7gJHatig7N8LfosFYgAWHV7FeTHDLnj5b
+GITHUB_HANDLE: GalleylaCryptoCurrancy
+CLAIM_TYPE: proof
