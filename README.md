@@ -41,6 +41,7 @@ Every claim below is independently reproducible from this repository:
 | **Clean-Room Reproducible Build** | **Exact bit-for-bit SHA-256 match** (zero `.lake`/`build` cache, rebuilt from scratch) | [`Dockerfile.repro`](Dockerfile.repro) · [`.github/workflows/verify.yml`](.github/workflows/verify.yml) |
 | **Lean 4 Formal Proofs** | **7/7 irreducible public theorems** (`0 sorry`, `0 admit`, `0 unsafe/partial/extern/axiom`) | [`Ratum/Proofs.lean`](Ratum/Proofs.lean) · `./scripts/check-proofs.sh` |
 | **Hygiene & Axiom Audit** | **`LeanSVM.Verify.Hygiene` PASSED** (`0` unconstrained existentials, strictly `[propext, Classical.choice, Quot.sound]`) | `./scripts/check-proofs.sh` |
+| **Proofslop Forensics Audit** | **PASSED** (`for-all-dev/forensics`: `147` decls, `0` statement smells, `0` undischarged premises / axioms in disguise, `0` escape hatches, `0` suppressions) | [`docs/FORENSICS_AUDIT.md`](docs/FORENSICS_AUDIT.md) |
 | **sBPF v3 ELF & Syscall Audit** | **PASSED** — `0` writable `.data`/`.bss` segments (stateless), strictly **6 allowed syscalls** (`15` call sites) | `python3 scripts/audit-binary.py` · [`docs/BINARY_AUDIT.md`](docs/BINARY_AUDIT.md) |
 | **Stateful & Adversarial Fuzzing** | **10,000 / 10,000 PASSED** (`3,000` malformed payloads, `5,000` multi-vault steps w/ `1,826` attacks blocked & `0` stolen, `2,000` `Init` permutations) | `cargo test --release --test fuzz_ratum` |
 | **Red-Team Penetration Suite** | **7 / 7 PASSED** (`2^63`/`u64::MAX` unsigned branches, published `authority` key honeypot, fake Clock sysvar, non-canonical PDA, >128 accounts, freeze/thaw recovery, CPI escalation) | `cargo test --release --test redteam_penetration` |
@@ -150,10 +151,11 @@ const withdrawIx = createWithdrawInstruction({
 });
 ```
 
-### 3. AI Agent Discovery & On-Chain Metadata
+### 3. AI Agent Discovery, x402 API & On-Chain Metadata
 
-- **LLM / Agent Index:** [`llms.txt`](llms.txt)
-- **Drop-in Agent Skill:** [`SKILL.md`](SKILL.md) (compatible with Antigravity, Claude Code, OpenClaw, `pay.sh`, `robotic.sh`)
+- **Stateless x402 API (`pay.sh`):** [`https://api.ratum.xyz`](https://api.ratum.xyz) ([`openapi.json`](https://api.ratum.xyz/openapi.json) · free `GET /v1/verify`, x402 Solana Mainnet USDC `$0.01`/call for `GET /v1/vaults/{authority}`, `POST /v1/tx/init`, `POST /v1/tx/withdraw` — zero custody, unsigned base64 txs; submitted to [`solana-foundation/pay-skills#402`](https://github.com/solana-foundation/pay-skills/pull/402))
+- **LLM / Agent Index:** [`llms.txt`](llms.txt) · [`https://ratum.xyz/llms.txt`](https://ratum.xyz/llms.txt)
+- **Drop-in Agent Skill:** [`SKILL.md`](SKILL.md) · [`https://ratum.xyz/SKILL.md`](https://ratum.xyz/SKILL.md) (compatible with Antigravity, Claude Code, OpenClaw, `pay.sh`, `robotic.sh`)
 - **Wire Spec & IDL:** [`SPEC.md`](SPEC.md) · [`idl/ratum.json`](idl/ratum.json)
 - **On-Chain Program Metadata Program (Canonical & Immutable):**
   - **IDL PDA:** `HzzmXjnN2xU3DdYqt2u8W4aw4i7VTKJ1LxxBMSbbn3QB` (`npx @solana-program/program-metadata fetch idl raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe`)
